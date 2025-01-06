@@ -23,6 +23,14 @@ class Events(commands.Cog):
     async def on_guild_join(self, guild: discord.Guild):
         print(f"[CineVault] Joined guild: {guild.name} (ID: {guild.id})")
 
+    @commands.Cog.listener()
+    async def on_disconnect(self):
+        print("[CineVault] Disconnected from Discord")
+
+    @commands.Cog.listener()
+    async def on_resumed(self):
+        print("[CineVault] Connection resumed")
+
 
 async def setup(bot: commands.Bot):
     await bot.add_cog(Events(bot))
