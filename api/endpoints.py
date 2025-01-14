@@ -31,3 +31,7 @@ def backdrop_url(path: str) -> str:
     if not path:
         return ""
     return f"{IMAGE_BASE_URL}/{BACKDROP_SIZE}{path}"
+
+
+def movie_videos_url(movie_id: int) -> str:
+    return f"{BASE_URL}/movie/{movie_id}/videos"
