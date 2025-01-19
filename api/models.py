@@ -1,6 +1,30 @@
+from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 from .endpoints import poster_url, backdrop_url
+
+
+@dataclass
+class Video:
+    key: str
+    name: str
+    site: str
+    video_type: str
+
+    @property
+    def youtube_url(self) -> str:
+        if self.site == "YouTube":
+            return f"https://www.youtube.com/watch?v={self.key}"
+        return ""
+
+    @classmethod
+    def from_dict(cls, data: dict) -> Video:
+        return cls(
+            key=data.get("key", ""),
+            name=data.get("name", ""),
+            site=data.get("site", ""),
+            video_type=data.get("type", ""),
+        )
 
 
 @dataclass
