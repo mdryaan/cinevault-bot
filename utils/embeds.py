@@ -135,6 +135,19 @@ class EmbedBuilder:
         return embed
 
     @staticmethod
+    def watchlist_entry(title: str, movie_id: int, year: str, rating: str) -> discord.Embed:
+        embed = discord.Embed(
+            title="📌 Watchlist Updated",
+            color=COLORS["watchlist"],
+        )
+        embed.add_field(name="Title", value=title, inline=True)
+        embed.add_field(name="Year", value=year, inline=True)
+        embed.add_field(name="Rating", value=f"⭐ {rating}", inline=True)
+        embed.add_field(name="ID", value=f"`{movie_id}`", inline=True)
+        embed.set_footer(text="CineVault Bot")
+        return embed
+
+    @staticmethod
     def no_results(query: str = "") -> discord.Embed:
         embed = discord.Embed(
             title="🔍 No Results Found",
