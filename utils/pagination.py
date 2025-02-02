@@ -55,3 +55,13 @@ class PaginationView(discord.ui.View):
     async def on_timeout(self):
         for item in self.children:
             item.disabled = True
+
+    @classmethod
+    def single_page(cls) -> "PaginationView":
+        async def noop(page: int) -> discord.Embed:
+            return discord.Embed()
+
+        view = cls(noop, total_pages=1, current_page=1)
+        for item in view.children:
+            item.disabled = True
+        return view
