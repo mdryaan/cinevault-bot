@@ -36,3 +36,15 @@ def format_cast(cast_members) -> str:
         return "N/A"
     names = [f"**{m.name}** as {m.character}" for m in cast_members[:6]]
     return "\n".join(names)
+
+
+def format_overview(text: str, max_length: int = 250) -> str:
+    if not text:
+        return "No overview available."
+    return truncate(text, max_length)
+
+
+def format_vote_count(count: int) -> str:
+    if count >= 1000:
+        return f"{count / 1000:.1f}k votes"
+    return f"{count} votes"
