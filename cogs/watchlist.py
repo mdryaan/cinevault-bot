@@ -84,6 +84,7 @@ class Watchlist(commands.Cog):
         movies = watchlists.get(user_id, [])
 
         embed = EmbedBuilder.watchlist_view(movies, interaction.user.display_name)
+        embed.set_footer(text=f"{len(movies)} movie(s) in your list • Use /watchlist remove <id> to remove")
         await interaction.followup.send(embed=embed)
 
     @watchlist_group.command(name="remove", description="Remove a movie from your watchlist by TMDB ID")
