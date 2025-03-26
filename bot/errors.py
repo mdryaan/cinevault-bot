@@ -22,6 +22,8 @@ class ErrorHandler(commands.Cog):
             embed = EmbedBuilder.error("You don't have permission to use this command.")
         elif isinstance(error, app_commands.BotMissingPermissions):
             embed = EmbedBuilder.error("I'm missing required permissions to run this command.")
+        elif isinstance(error, app_commands.CommandNotFound):
+            return
         else:
             embed = EmbedBuilder.error(
                 "An unexpected error occurred. Please try again later."
