@@ -60,8 +60,13 @@ class TMDBClient:
         return self._genre_cache.get(genre_id, "Unknown")
 
     async def search_movies(self, query: str, page: int = 1) -> tuple[list[Movie], int]:
-        data = await self._get(endpoints.SEARCH_MOVIES, {"query": query, "page": page})
-        movies = [Movie.from_dict(m) for m in data.get("results", [])]
+        if not query or not query.strip():
+            return [], 0
+        data = await self._get(endpoints.SEARCH_MOVIES, {"query": query.strip(), "page": page})
+        results = data.get("results", [])
+        if not results:
+            return [], 0
+        movies = [Movie.from_dict(m) for m in results if m.get("id")]
         total_pages = data.get("total_pages", 1)
         return movies, min(total_pages, 500)
 
