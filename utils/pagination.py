@@ -26,11 +26,13 @@ class PaginationView(discord.ui.View):
     @discord.ui.button(label="⏮", style=discord.ButtonStyle.secondary, custom_id="first")
     async def first_button(self, interaction: discord.Interaction, button: discord.ui.Button):
         self.current_page = 1
+        self._update_buttons()
         await self._go_to_page(interaction)
 
     @discord.ui.button(label="◀", style=discord.ButtonStyle.primary, custom_id="prev")
     async def prev_button(self, interaction: discord.Interaction, button: discord.ui.Button):
         self.current_page = max(1, self.current_page - 1)
+        self._update_buttons()
         await self._go_to_page(interaction)
 
     @discord.ui.button(label="1 / 1", style=discord.ButtonStyle.secondary, custom_id="page", disabled=True)
