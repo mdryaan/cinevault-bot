@@ -11,9 +11,13 @@ WATCHLIST_PATH = os.path.join("data", "watchlists.json")
 
 def load_watchlists() -> dict:
     if not os.path.exists(WATCHLIST_PATH):
+        os.makedirs(os.path.dirname(WATCHLIST_PATH), exist_ok=True)
         return {}
-    with open(WATCHLIST_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(WATCHLIST_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (json.JSONDecodeError, IOError):
+        return {}
 
 
 def save_watchlists(data: dict):
