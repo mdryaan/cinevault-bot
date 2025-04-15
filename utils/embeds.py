@@ -69,8 +69,9 @@ class EmbedBuilder:
                 inline=False,
             )
 
-        if movies and movies[0].poster_url:
-            embed.set_thumbnail(url=movies[0].poster_url)
+        first_with_poster = next((m for m in movies if m.poster_url), None)
+        if first_with_poster:
+            embed.set_thumbnail(url=first_with_poster.poster_url)
 
         embed.set_footer(text=f"Page {page} of {total_pages} • Powered by TMDB")
         return embed
