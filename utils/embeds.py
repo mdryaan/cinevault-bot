@@ -4,6 +4,10 @@ from .constants import COLORS, DEFAULT_THUMBNAIL
 from .formatter import format_rating, format_genre_badges, truncate, format_cast
 
 
+def _color(key: str) -> discord.Color:
+    return COLORS.get(key, discord.Color.blurple())
+
+
 class EmbedBuilder:
     @staticmethod
     def _base(title: str, color: discord.Color, description: str = "") -> discord.Embed:
