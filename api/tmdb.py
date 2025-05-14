@@ -29,11 +29,15 @@ class TMDBClient:
                         return await response.json()
                     if response.status == 404:
                         return {}
+                    if response.status == 429:
+                        retry_after = float(response.headers.get("Retry-After", 2))
+                        await asyncio.sleep(retry_after)
+                        continue
                     await asyncio.sleep(1)
             except (aiohttp.ClientError, asyncio.TimeoutError):
                 if attempt == 2:
                     raise
-                await asyncio.sleep(1)
+                await asyncio.sleep(2 ** attempt)
         return {}
 
     async def close(self):
