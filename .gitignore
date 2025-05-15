@@ -19,3 +19,5 @@ env/
 Thumbs.db
 *.log
 .claude/
+*.log
+bot_*.txt
