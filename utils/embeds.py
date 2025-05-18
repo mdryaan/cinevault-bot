@@ -29,9 +29,10 @@ class EmbedBuilder:
     def loading(action: str = "Fetching results") -> discord.Embed:
         embed = discord.Embed(
             title=f"⏳ {action}...",
-            description="Please wait while we fetch data from TMDB.",
+            description="Please wait while we fetch data from TMDB.\n\n`▓▓▓▓▓▓▓░░░ Loading...`",
             color=discord.Color.light_grey(),
         )
+        embed.set_footer(text="This usually takes under a second")
         return embed
 
     @staticmethod
