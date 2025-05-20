@@ -223,4 +223,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up the dev environment, ad
 
 ## License
 
-MIT © [mdryaan](https://github.com/mdryaan)
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 **Md Raiyan**
