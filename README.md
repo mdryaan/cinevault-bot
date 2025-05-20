@@ -159,7 +159,56 @@ graph TD
 ```
 ---
 
+## Project Structure
+
+```
+cinevault-bot/
+├── .env                    # Secret credentials (never commit)
+├── .env.example            # Template for environment variables
+├── .gitignore
+├── requirements.txt
+├── README.md
+├── CONTRIBUTING.md
+├── main.py                 # Entry point
+├── bot/
+│   ├── client.py           # Bot class, cog loader
+│   ├── events.py           # on_ready, on_guild_join
+│   └── errors.py           # Global error handler
+├── cogs/                   # One file per command group
+│   ├── search.py
+│   ├── popular.py
+│   ├── trending.py
+│   ├── toprated.py
+│   ├── movie.py
+│   ├── watchlist.py
+│   ├── recommend.py
+│   ├── nowplaying.py
+│   ├── upcoming.py
+│   └── help.py
+├── api/
+│   ├── tmdb.py             # Async TMDB HTTP client
+│   ├── endpoints.py        # URL constants and builders
+│   └── models.py           # Movie, MovieDetail, CastMember dataclasses
+├── utils/
+│   ├── embeds.py           # Discord embed builder
+│   ├── pagination.py       # Pagination button view
+│   ├── formatter.py        # Text formatting helpers
+│   └── constants.py        # Colors, emoji, config
+└── data/
+    └── watchlists.json     # Per-user watchlist storage
+```
+
+---
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up the dev environment, add new commands, and submit pull requests.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2025 **Md Raiyan**
 
